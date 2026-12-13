@@ -52,6 +52,7 @@ export function Layout({ children }) {
   }, [open]);
 
   return <>
+    <a className="skip-link" href="#main-content">本文へ移動</a>
     <header id="site-header">
       <section className="header-1200"><Logo /><nav aria-label="メインナビゲーション"><Navigation /></nav><SocialLinks /></section>
       <section className="header-768">
@@ -65,7 +66,7 @@ export function Layout({ children }) {
         </div>
       </section>
     </header>
-    {children}
+    <div id="main-content" tabIndex={-1}>{children}</div>
     <footer id="site-footer"><Logo /><div className="menu"><nav className="bar" aria-label="フッターナビゲーション"><Navigation /></nav><div className="line" /><div className="sns"><SocialLinks /><p>{copyright}</p></div></div></footer>
   </>;
 }

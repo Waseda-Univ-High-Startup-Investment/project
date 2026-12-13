@@ -1,0 +1,99 @@
+@charset "utf-8";
+
+.home {
+  --home-accent: #f3ece7;
+  --home-action: #7e2333;
+  --home-action-hover: #982d40;
+  --home-ink: #f5f3ef;
+  --home-muted: #ceccc7;
+  padding: var(--header-compact-height) 0 80px;
+  color: var(--home-ink);
+  background: var(--page);
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+}
+
+.home section {
+  width: min(1120px, calc(100% - 64px));
+  margin: 0 auto;
+  padding-top: 72px;
+}
+
+.home h2 { margin-bottom: 22px; font: 600 28px/1.4 "Yu Mincho", "Hiragino Mincho ProN", serif; letter-spacing: .04em; }
+.home p { font-size: 16px; line-height: 1.95; overflow-wrap: anywhere; }
+.home p + p { margin-top: 20px; }
+.home a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 13px 20px;
+  color: var(--text);
+  line-height: 1.6;
+  text-decoration: none;
+  border: 1px solid #777;
+  border-radius: 6px;
+  transition: background-color .2s ease;
+}
+.home a:hover { background: #404640; }
+.home a:focus-visible { outline: 3px solid var(--home-accent); outline-offset: 4px; }
+.home .home-button-primary { color: #fff; background: var(--home-action); border-color: #b96878; font-weight: 700; }
+.home .home-button-primary:hover { background: var(--home-action-hover); }
+.home .home-text-link { padding: 0; border: 0; text-decoration: underline; text-underline-offset: 5px; }
+.home .home-text-link:hover { background: transparent; color: var(--home-accent); }
+
+.home .home-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 80px 0 64px;
+}
+.home .home-affiliation { color: var(--home-muted); font-size: 14px; }
+.home h1 { margin: 20px 0; font: 600 clamp(38px, 4.3vw, 60px)/1.35 "Yu Mincho", "Hiragino Mincho ProN", serif; letter-spacing: .02em; }
+.home h1 span { display: block; }
+.home .home-tagline { margin: 24px 0 14px; font-size: 20px; font-weight: 600; }
+.home .home-lead { color: #dedede; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.home-actions a { margin: 0; }
+.home .home-hero-note { margin-top: 28px; color: #c3c3c3; font-size: 12px; }
+.home-hero-visual { min-width: 0; overflow: hidden; border-radius: 8px; background: #14202a; }
+.home-hero-visual img { display: block; width: 100%; height: auto; }
+
+.home .home-highlights { padding-top: 40px; border-top: 1px solid #555; }
+.home-section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.home-section-heading h2 { margin: 0 0 12px; }
+.home-section-heading p { color: var(--home-muted); font-size: 14px; }
+.home-section-heading > a { flex-shrink: 0; }
+.home-highlight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 32px; }
+.home-highlight { padding: 28px 0; border-top: 1px solid #656565; }
+.home .home-highlight-year { color: #c3c3c3; font-size: 12px; letter-spacing: .08em; }
+.home-highlight h3 { margin: 16px 0; font: 600 25px/1.5 serif; }
+.home-highlight h3 span { display: block; font-size: 20px; }
+.home-highlight > p:last-child { color: #d6d6d6; font-size: 14px; }
+.home .home-prose p { max-width: 42em; }
+.home .home-join { margin-top: 72px; padding: 40px; background: #272425; border-left: 3px solid #b96878; }
+.home-join .home-text-link { margin-left: 24px; }
+
+@media (min-width: 1400px) { .home { padding-top: var(--header-desktop-height); } }
+@media (max-width: 900px) {
+  .home section { width: calc(100% - 40px); padding-top: 48px; }
+  .home .home-hero { grid-template-columns: 1fr; gap: 32px; padding: 48px 0; }
+  .home h1 { font-size: clamp(34px, 6vw, 50px); }
+  .home-hero-visual { display: none; }
+  .home-highlight-grid { grid-template-columns: 1fr; gap: 0; }
+  .home-highlight h3 span { display: inline; margin-left: .5em; }
+  .home .home-join { margin-top: 48px; padding: 28px 24px; }
+}
+@media (max-width: 480px) {
+  .home { padding-bottom: 48px; }
+  .home p { font-size: 15px; line-height: 1.85; }
+  .home h2 { font-size: 25px; }
+  .home-actions { flex-direction: column; }
+  .home-actions a { width: 100%; padding: 14px 10px; font-size: 14px; }
+  .home-section-heading { align-items: flex-start; flex-direction: column; gap: 0; }
+  .home-highlight h3 { font-size: 24px; }
+  .home-highlight h3 span { display: block; margin-left: 0; }
+  .home-join .home-text-link { margin-left: 0; }
+  .home-join a { font-size: 14px; }
+}

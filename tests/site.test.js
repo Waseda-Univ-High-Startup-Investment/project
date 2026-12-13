@@ -31,7 +31,7 @@ test('build retains every original URL, metadata and referenced assets', () => {
 });
 
 test('React pages render with valid local links and accordion semantics', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
   try {
     const { Layout } = await server.ssrLoadModule('/src/components/Layout.jsx');
     const previousWindow = globalThis.window;
@@ -50,7 +50,7 @@ test('React pages render with valid local links and accordion semantics', async 
     for (const name of pages) {
       const { default: Page } = await server.ssrLoadModule(`/src/pages/${name}.jsx`);
       const html = renderToStaticMarkup(createElement(Page));
-      assert.match(html, /<main>/);
+      assert.match(html, /<main(?:\s[^>]*)?>/);
       assert.match(html, /<h1[ >]/);
       for (const match of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
         const ref = match[1];
