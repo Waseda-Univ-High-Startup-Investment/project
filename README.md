@@ -4,6 +4,16 @@
 
 公開先: 独自ドメイン（`site.config.json`で設定）
 
+## 開発用スキル
+
+`skills/`にプロジェクトで共有する手順を置いています。利用するエージェントで該当する`SKILL.md`を読み込んでください。
+
+- `skills/frontend-design/`: 配色・文字・レイアウト・文章のデザイン指針。
+- `skills/webapp-testing/`: Playwrightによるローカル画面・操作検証の手順と補助スクリプト。
+- `skills/gitmoji/`: 変更内容に合った絵文字付きコミットメッセージの作成手順。
+
+`frontend-design`と`webapp-testing`は[anthropics/skills](https://github.com/anthropics/skills)から取得し、各フォルダに原文とライセンスを同梱しています。スキルは開発支援用であり、公開サイトには含まれません。
+
 ## 開発
 
 Node.js 22.12以降（または24 LTS）を使用します。
@@ -22,6 +32,23 @@ npm run preview
 ```
 
 `build`で`dist/`を生成します。`test`はビルド後に実行し、全ページのReact描画、内部リンク、配信ファイル、メタ情報を確認します。
+
+## ローカルでのブラウザテスト
+
+追加でuvが必要です。初回のみテスト用Chromiumを取得します。
+
+```sh
+npm run test:browser:install
+npm run test:all
+```
+
+`test:all`はローカルビルド、既存テスト、ヘッドレスChromiumによる操作テストを実行します。ビルド済みの状態なら`npm run test:browser`だけでも再実行できます。プレビューサーバーは空いているポートで起動し、テスト終了後に停止します。
+
+ブラウザテストでは320・390・768・1068・1440px幅で全9ページの表示領域を検証し、メニュー、Escape、本文へのスキップ、FAQ、フォームの入力検証・応答・タイムアウトを確認します。外部通信は遮断し、Google Formsはモック応答に置き換えるため、問い合わせは送信されません。
+
+スクリーンショットは`test-results/home-*.png`、結果は`test-results/browser-report.json`に保存します。失敗時は`test-results/failure.png`も保存します。自動検証は見た目の品質を保証するものではないため、画像も確認してください。
+
+これらのローカルコマンドではpush・デプロイは実行しません。`main`へのpushは従来どおり本番公開につながります。
 
 ## 構成
 

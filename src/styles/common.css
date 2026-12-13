@@ -33,6 +33,21 @@ img {
   max-width: 100%;
 }
 
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 12px 18px;
+  color: #1f1f1f;
+  background: #fff;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+#main-content:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
 a[aria-current="page"] {
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -361,6 +376,13 @@ footer .sns p {
   footer .sns p {
     margin-top: 24px;
   }
+}
+
+.header-1200 .bar a[aria-current="page"],
+.nav_content .bar a[aria-current="page"],
+footer .bar a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
 @media (prefers-reduced-motion: reduce) {

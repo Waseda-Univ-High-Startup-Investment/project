@@ -8,7 +8,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node scripts/run-browser-tests.mjs",
+    "test:browser:install": "uv run --locked --script tests/browser_smoke.py --install-browser",
+    "test:all": "npm run build && npm test && npm run test:browser"
   },
   "dependencies": {
     "react": "^19.2.0",
