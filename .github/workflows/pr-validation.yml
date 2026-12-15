@@ -1,0 +1,93 @@
+name: PR validation
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Build and browser tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.12'
+
+      - name: Prepare test results
+        run: mkdir -p test-results
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site
+        id: build
+        run: npm run build 2>&1 | tee test-results/build.log
+
+      - name: Run site tests
+        id: site
+        run: npm test 2>&1 | tee test-results/site-tests.log
+
+      - name: Install Chromium and Linux libraries
+        run: npm run test:browser:install -- --with-deps 2>&1 | tee test-results/browser-install.log
+
+      - name: Run browser tests
+        id: browser
+        run: npm run test:browser 2>&1 | tee test-results/browser-tests.log
+
+      - name: Save logs and screenshots
+        id: artifacts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Write validation summary
+        if: ${{ !cancelled() }}
+        env:
+          BUILD_RESULT: ${{ steps.build.outcome }}
+          SITE_RESULT: ${{ steps.site.outcome }}
+          BROWSER_RESULT: ${{ steps.browser.outcome }}
+          ARTIFACT_URL: ${{ steps.artifacts.outputs.artifact-url }}
+        run: |
+          {
+            echo '## PR validation'
+            echo '| Check | Result |'
+            echo '| --- | --- |'
+            echo "| Build | $BUILD_RESULT |"
+            echo "| Site tests | $SITE_RESULT |"
+            echo "| Browser tests | $BROWSER_RESULT |"
+            echo ''
+            if [ -n "$ARTIFACT_URL" ]; then
+              echo "[Download screenshots and test logs]($ARTIFACT_URL)"
+            fi
+            echo ''
+            echo 'Review the screenshots and content before merging. This workflow does not deploy the site.'
+          } >> "$GITHUB_STEP_SUMMARY"

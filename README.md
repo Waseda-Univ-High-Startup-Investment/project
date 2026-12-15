@@ -65,6 +65,21 @@ npm run test:all
 
 ## 公開
 
+### PRの自動検証
+
+`main`に向けたPRの作成・更新・再オープン・レビュー準備完了時に、`PR validation`が次を実行します。
+
+1. Node.js・uv・Pythonを準備し、固定済み依存をインストール。
+2. Viteでビルドし、ページ描画・リンク・メタ情報などの既存テストを実行。
+3. Chromiumを準備し、複数画面幅・メニュー・FAQ・問い合わせの操作を検証。
+4. 成功・失敗にかかわらず、作成済みのログ・スクリーンショット・JSONレポートを14日間保存。
+
+PRのChecksから`PR validation`を開くと、実行結果とダウンロードリンクを確認できます。Artifactsを展開して`home-*.png`や`failure.png`をレビューしてください。ブラウザ起動前に失敗した場合は、その段階までのログだけが保存されます。外部フォームはモックで検証し、実際には送信しません。
+
+PRではテストだけを行い、公開しません。`main`へのマージ後は、既存の公開ワークフローが動きます。手動実行はワークフローがmainに追加された後、Actions → PR validation → Run workflowから利用できます。
+
+テスト成功をマージ条件にする場合は、初回実行後にGitHubのSettings → Rules → Rulesets（またはBranches）で`main`へのPRとステータスチェックを必須化し、`Build and browser tests`を指定してください。ワークフローを追加するだけではマージ条件は強制されません。設定は管理者が別途行います。
+
 `.github/workflows/deploy.yml`がmainへのpush時にビルドと検証を行い、`dist/`をGitHub Pagesに公開します。GitHubのSettings → Pages → Sourceを **GitHub Actions** に設定してください。
 
 `vite.config.js`の`base`は`/`で、独自ドメイン直下で公開します。
