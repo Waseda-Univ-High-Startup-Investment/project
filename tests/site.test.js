@@ -62,8 +62,15 @@ test('React pages render with valid local links and accordion semantics', async 
         assert.equal([...html.matchAll(/role="region"/g)].length, count);
       }
       if (name === 'contact') {
-        assert.match(html, /method="post"/);
-        for (const field of ['1706845888', '127583046', '1469060305']) assert.ok(html.includes(`entry.${field}`));
+        assert.ok(html.includes('https://docs.google.com/forms/d/e/1FAIpQLSevS8NUXLpUDuN846RX08sfW-suYv_0ZJqd7qcFiNjDBBqhwA/viewform?usp=publish-editor'));
+        assert.match(html, /target="_blank"/);
+        assert.match(html, /rel="noopener noreferrer"/);
+        assert.ok(html.includes('Googleフォームが別タブで開きます'));
+        assert.doesNotMatch(html, /<form\b|<iframe\b|formResponse/);
+      }
+      if (name === 'index') {
+        assert.ok(!html.includes('学んだことを、自分の挑戦に。'));
+        assert.ok(!html.includes('ビジネスプラン構築・企業訪問・コンテストへの出場'));
       }
     }
   } finally { await server.close(); }

@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["playwright>=1.50,<2"]
 # ///
-"""Local-only browser checks. Google Forms responses are mocked; nothing is sent."""
+"""Local-only browser checks. External navigation is mocked; nothing is sent."""
 import argparse
 import json
 import os
@@ -40,7 +40,7 @@ checks = []
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, channel='chromium')
     context = browser.new_context(reduced_motion='reduce', locale='ja-JP')
-    # Block all external traffic; allow mocked Google Forms below in its own page route.
+    # Block external traffic. The form link opens a mocked page below.
     context.route('**/*', lambda route: route.continue_() if urlparse(route.request.url).netloc == urlparse(origin).netloc else route.abort())
     page = context.new_page()
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -105,41 +105,25 @@ with sync_playwright() as p:
         page.locator('.home-actions').get_by_role('link', name='参加・見学について相談する').click()
         page.wait_for_load_state('networkidle')
         expect(page).to_have_url(f'{origin}/contact.html')
-        submit = page.get_by_role('button', name='送信する')
-        submit.click()
-        assert not page.locator('#contact-form').evaluate('(form) => form.checkValidity()')
-        checks.append('contact: required field validation')
-
-        def fill_contact():
-            page.get_by_label('お名前', exact=True).fill('ローカルテスト')
-            page.get_by_label('メールアドレス', exact=True).fill('test@example.com')
-            page.get_by_label('メッセージ内容', exact=True).fill('ローカルのみ。送信先はモックです。')
-
-        forms = []
-        def mock_form(route):
-            forms.append(route.request.post_data)
-            route.fulfill(status=200, content_type='text/html', body='<html><body>Mock response</body></html>')
-        page.route('https://docs.google.com/forms/**', mock_form)
-        fill_contact()
-        submit.click()
-        expect(page.get_by_role('status')).to_contain_text('受付結果はこの画面では確認できません')
-        assert len(forms) == 1
-        assert all(f'entry.{field}=' in forms[0] for field in ['1706845888', '127583046', '1469060305'])
-        expect(submit).to_be_disabled()
-        checks.append('contact: mocked POST response and duplicate-submit protection')
-
-        visit('contact')
-        page.unroute('https://docs.google.com/forms/**')
-        # Hold the mocked response until after the application's timeout.
-        page.route('https://docs.google.com/forms/**', lambda route: None)
-        page.clock.install()
-        fill_contact()
-        page.get_by_role('button', name='送信する').click()
-        expect(page.get_by_role('status')).to_contain_text('送信しています')
-        page.clock.fast_forward(21000)
-        expect(page.get_by_role('status')).to_contain_text('送信結果を確認できませんでした')
-        expect(page.get_by_role('button', name='送信する')).to_be_enabled()
-        checks.append('contact: timeout and retry (mocked)')
+        expect(page.get_by_text('外部サイトのGoogleフォームが別タブで開きます', exact=False)).to_be_visible()
+        link = page.get_by_role('link', name='お問い合わせ用Googleフォームを開く')
+        form_url = 'https://docs.google.com/forms/d/e/1FAIpQLSevS8NUXLpUDuN846RX08sfW-suYv_0ZJqd7qcFiNjDBBqhwA/viewform?usp=publish-editor'
+        expect(link).to_have_attribute('href', form_url)
+        expect(link).to_have_attribute('target', '_blank')
+        expect(link).to_have_attribute('rel', 'noopener noreferrer')
+        expect(page.locator('form, iframe')).to_have_count(0)
+        checks.append('contact: external form explanation and correct link')
+        context.route('https://docs.google.com/forms/**', lambda route: route.fulfill(status=200, content_type='text/html', body='<html><body>Mock Google Form</body></html>'))
+        with context.expect_page() as popup_info:
+            link.click()
+        popup = popup_info.value
+        popup.wait_for_load_state('domcontentloaded')
+        expect(popup).to_have_url(form_url)
+        expect(popup.get_by_text('Mock Google Form')).to_be_visible()
+        expect(page).to_have_url(f'{origin}/contact.html')
+        popup.close()
+        checks.append('contact: opens specified form in a separate tab (mocked)')
+        page.screenshot(path=str(results / 'contact-390.png'), full_page=True)
         assert not errors, errors
         print(f'PASS: {len(checks)} browser checks. Screenshots: test-results/home-*.png')
     except Exception:
