@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+import { parsePreviewUrl } from './preview-url.mjs';
 
 // Start Vite directly: no shell, visible console window, or orphaned npm child.
 const server = spawn(process.execPath, [resolve('node_modules/vite/bin/vite.js'), 'preview', '--host', '127.0.0.1', '--port', '0'], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -11,7 +12,7 @@ let serverError;
 server.on('error', (error) => { serverError = error; });
 server.stdout.on('data', (chunk) => {
   output += chunk.toString();
-  origin = output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
+  origin = parsePreviewUrl(output);
 });
 server.stderr.on('data', (chunk) => { output += chunk.toString(); });
 

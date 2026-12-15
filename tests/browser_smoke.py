@@ -16,9 +16,15 @@ from playwright.sync_api import sync_playwright, expect
 parser = argparse.ArgumentParser(description='Local browser checks with mocked external submissions')
 parser.add_argument('url', nargs='?', help='Local preview URL (normally supplied by npm run test:browser)')
 parser.add_argument('--install-browser', action='store_true', help='Install Chromium matching the locked Playwright version')
+parser.add_argument('--with-deps', action='store_true', help='Install Chromium system libraries (for Linux CI)')
 args = parser.parse_args()
+if args.with_deps and not args.install_browser:
+    parser.error('--with-deps requires --install-browser')
 if args.install_browser:
-    subprocess.run([sys.executable, '-m', 'playwright', 'install', 'chromium', '--no-shell'], check=True,
+    install_command = [sys.executable, '-m', 'playwright', 'install', 'chromium', '--no-shell']
+    if args.with_deps:
+        install_command.append('--with-deps')
+    subprocess.run(install_command, check=True,
                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
     sys.exit(0)
 if not args.url:
