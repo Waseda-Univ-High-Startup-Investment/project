@@ -52,11 +52,9 @@
 .home .home-affiliation { color: var(--home-muted); font-size: 14px; }
 .home h1 { margin: 20px 0; font: 600 clamp(38px, 4.3vw, 60px)/1.35 "Yu Mincho", "Hiragino Mincho ProN", serif; letter-spacing: .02em; }
 .home h1 span { display: block; }
-.home .home-tagline { margin: 24px 0 14px; font-size: 20px; font-weight: 600; }
 .home .home-lead { color: #dedede; }
 .home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .home-actions a { margin: 0; }
-.home .home-hero-note { margin-top: 28px; color: #c3c3c3; font-size: 12px; }
 .home-hero-visual { min-width: 0; overflow: hidden; border-radius: 8px; background: #14202a; }
 .home-hero-visual img { display: block; width: 100%; height: auto; }
 

@@ -5,13 +5,11 @@ export default function Page() {
       <div className="home-hero-copy">
         <p className="home-affiliation">早稲田大学高等学院 公認団体</p>
         <h1 id="hero-title">起業・投資<span>プロジェクト</span></h1>
-        <p className="home-tagline">学んだことを、自分の挑戦に。</p>
         <p className="home-lead">起業・投資プロジェクトは、ビジネスプランづくりや企業訪問、大会への挑戦を通して、経済を学び、実践する学院生のコミュニティです。</p>
         <div className="home-actions">
           <a className="home-button-primary" href="contact.html">参加・見学について相談する</a>
           <a href="content.html">活動内容を見る</a>
         </div>
-        <p className="home-hero-note">ビジネスプラン構築・企業訪問・コンテストへの出場</p>
       </div>
       <div className="home-hero-visual">
         <img src="img/firstview.png" alt="" width="1280" height="720" fetchPriority="high" />

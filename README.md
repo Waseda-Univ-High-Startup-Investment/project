@@ -44,7 +44,7 @@ npm run test:all
 
 `test:all`はローカルビルド、既存テスト、ヘッドレスChromiumによる操作テストを実行します。ビルド済みの状態なら`npm run test:browser`だけでも再実行できます。プレビューサーバーは空いているポートで起動し、テスト終了後に停止します。
 
-ブラウザテストでは320・390・768・1068・1440px幅で全9ページの表示領域を検証し、メニュー、Escape、本文へのスキップ、FAQ、フォームの入力検証・応答・タイムアウトを確認します。外部通信は遮断し、Google Formsはモック応答に置き換えるため、問い合わせは送信されません。
+ブラウザテストでは320・390・768・1068・1440px幅で全9ページの表示領域を検証し、メニュー、Escape、本文へのスキップ、FAQ、問い合わせページの外部リンク案内と別タブでの遷移を確認します。外部通信は遮断し、Googleフォームの遷移先もモックに置き換えるため、問い合わせは送信されません。
 
 スクリーンショットは`test-results/home-*.png`、結果は`test-results/browser-report.json`に保存します。失敗時は`test-results/failure.png`も保存します。自動検証は見た目の品質を保証するものではないため、画像も確認してください。
 
@@ -55,7 +55,7 @@ npm run test:all
 - ルートのHTML: Viteの各ページ入口。ページ固有のtitle、description、canonical、OGPを管理。`%SITE_URL%`はビルド時に置き換えます。
 - `src/entries/`: 各ページの起動処理とCSS読み込み。
 - `src/pages/`: ページ本文のReactコンポーネント。
-- `src/components/`: 共通レイアウト、アコーディオン、問い合わせフォーム。
+- `src/components/`: 共通レイアウト、アコーディオン。
 - `src/mount.jsx`: Reactルートと共通レイアウトの初期化。
 - `src/styles/`: 共通・ページ固有のCSS。
 - `public/img/`: 画像。
@@ -85,7 +85,7 @@ GitHubのSettings → Pages → Custom domainにも同じドメインを登録�
 
 ## 問い合わせ
 
-Google Formsへ非表示iframeを使ってPOSTします。クロスオリジンのため受付結果はアプリ側で確認できません。応答時にはその制約を表示し、20秒で応答がない場合は再試行・メール連絡を案内します。検証で実際の問い合わせは送信しません。
+お問い合わせページから外部のGoogleフォームへ案内します。リンク先が別タブで開くことをページ内に明記し、入力・送信はGoogleフォーム上で行います。リンク先は`src/pages/contact.jsx`で管理します。
 
 `contact-thankyou.html`は既存URLとの互換性のため残しています。フォームから自動遷移はしません。
 
