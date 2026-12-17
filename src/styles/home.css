@@ -66,7 +66,7 @@
 .home-highlight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 32px; }
 .home-highlight { padding: 28px 0; border-top: 1px solid #656565; }
 .home .home-highlight-year { color: #c3c3c3; font-size: 12px; letter-spacing: .08em; }
-.home-highlight h3 { margin: 16px 0; font: 600 25px/1.5 serif; }
+.home-highlight h3 { margin: 16px 0; font: 600 25px/1.5 serif; text-wrap: balance; }
 .home-highlight h3 span { display: block; font-size: 20px; }
 .home-highlight > p:last-child { color: #d6d6d6; font-size: 14px; }
 .home .home-prose p { max-width: 42em; }
