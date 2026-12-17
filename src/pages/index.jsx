@@ -17,13 +17,13 @@ export default function Page() {
     </section>
     <section className="home-highlights" aria-labelledby="highlights-title">
       <div className="home-section-heading">
-        <div><h2 id="highlights-title">活動実績</h2><p>2025年度の主な大会実績をご紹介します。</p></div>
+        <div><h2 id="highlights-title">活動実績</h2><p>主な大会実績をご紹介します。</p></div>
         <a className="home-text-link" href="achievement.html">すべての実績を見る</a>
       </div>
       <div className="home-highlight-grid">
+        <article className="home-highlight"><p className="home-highlight-year">2026年度</p><h3>高校生ビジネスプラングランプリ<span>トップ100</span></h3><p>第14回「高校生ビジネスプラン・グランプリ」。5428プラン中トップ100に選出。</p></article>
         <article className="home-highlight"><p className="home-highlight-year">2025年度</p><h3>東京都知事賞<span>（最優秀賞）</span></h3><p>高校生ビジネスプラン・グランプリ in TOKYO。全国大会でもファイナリストに選出。</p></article>
-        <article className="home-highlight"><p className="home-highlight-year">ITC 2025</p><h3>日本代表として<span>世界大会へ</span></h3><p>International Trade Challenge国内大会で優勝。シンガポールの世界大会に出場。</p></article>
-        <article className="home-highlight"><p className="home-highlight-year">2025年度</p><h3>2チームが<span>準決勝に進出</span></h3><p>第十二回マイナビキャリア甲子園。全国3,151チームの中から上位72チームへ。</p></article>
+        <article className="home-highlight"><p className="home-highlight-year">ITC 2025</p><h3>FedEx International Trade Challenge<span>国内大会優勝</span></h3><p>International Trade Challenge国内大会で優勝。シンガポールの世界大会に出場。</p></article>
       </div>
     </section>
     <section className="home-prose">
