@@ -10,7 +10,7 @@ const socials = [
   ['https://x.com/kigyo_toshi', 'twitter.png', 'X (Twitter)'],
   ['https://note.com/kigyo_toshi', 'note.png', 'note'],
 ];
-const copyright = `© 2023–${new Date().getFullYear()} Startup and Investment Project. All Rights Reserved.`;
+const copyright = `© 2023–${Math.max(2027, new Date().getFullYear())} Startup and Investment Project. All Rights Reserved.`;
 
 function Navigation({ onNavigate }) {
   const current = window.location.pathname.split('/').pop() || 'index.html';
